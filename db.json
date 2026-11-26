@@ -1,0 +1,41 @@
+{
+  "expenses": [
+    {
+      "id": "1",
+      "label": "Loyer appartement",
+      "category": "Logement",
+      "amount": 3200,
+      "paymentMethod": "virement",
+      "date": "2026-11-05",
+      "paid": false,
+      "note": "Virement mensuel automatique."
+    },
+    {
+      "id": "2",
+      "label": "Courses supermarché",
+      "category": "Alimentation",
+      "amount": 430.5,
+      "paymentMethod": "carte",
+      "date": "2026-11-12",
+      "paid": false,
+      "note": "Achats alimentaires de la semaine."
+    },
+    {
+      "label": "test depence",
+      "amount": 40,
+      "category": "Loisirs",
+      "paymentMethod": "virement",
+      "date": "2026-11-19",
+      "paid": true,
+      "note": "i have nothing to say\n",
+      "id": "JhyByAwDtZ4"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "1",
+      "monthlyLimit": 4000
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
