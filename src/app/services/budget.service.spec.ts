@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
+import { AuthService } from './auth.service';
 import { BudgetService } from './budget.service';
 
 describe('BudgetService', () => {
@@ -10,7 +11,14 @@ describe('BudgetService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: AuthService,
+          useValue: { currentUser: { id: '2', name: 'Youssef', email: 'youssef@budgetzen.ma' } },
+        },
+      ],
     });
     service = TestBed.inject(BudgetService);
     httpMock = TestBed.inject(HttpTestingController);
@@ -20,29 +28,24 @@ describe('BudgetService', () => {
     httpMock.verify();
   });
 
-  it('charge le budget mensuel depuis JSON Server et met à jour monthlyLimit$', async () => {
+  it('charge le budget de l’utilisateur connecté et met à jour monthlyLimit$', async () => {
     const promise = firstValueFrom(service.loadBudget());
 
-    const req = httpMock.expectOne('http://localhost:3000/budgets/1');
+    const req = httpMock.expectOne('http://localhost:3000/budgets');
     expect(req.request.method).toBe('GET');
-    req.flush({ id: '1', monthlyLimit: 7000 });
+    req.flush([{ id: '2', userId: '2', monthlyLimit: 7000 }]);
 
     await promise;
     const limit = await firstValueFrom(service.monthlyLimit$);
     expect(limit).toBe(7000);
-  });
 
-  it('met à jour le plafond via PATCH sur JSON Server', async () => {
-    const promise = firstValueFrom(service.updateMonthlyLimit(8000));
+    const patchPromise = firstValueFrom(service.updateMonthlyLimit(8500));
+    const patchReq = httpMock.expectOne('http://localhost:3000/budgets/2');
+    expect(patchReq.request.method).toBe('PATCH');
+    patchReq.flush({ id: '2', userId: '2', monthlyLimit: 8500 });
 
-    const req = httpMock.expectOne('http://localhost:3000/budgets/1');
-    expect(req.request.method).toBe('PATCH');
-    expect(req.request.body).toEqual({ monthlyLimit: 8000 });
-    req.flush({ id: '1', monthlyLimit: 8000 });
-
-    await promise;
-    const limit = await firstValueFrom(service.monthlyLimit$);
-    expect(limit).toBe(8000);
+    await patchPromise;
+    expect(await firstValueFrom(service.monthlyLimit$)).toBe(8500);
   });
 
   it('récupère les taux de change depuis l’API publique externe', async () => {

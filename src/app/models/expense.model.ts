@@ -3,6 +3,7 @@ export type PaymentMethod = 'carte' | 'especes' | 'virement';
 
 export interface Expense {
   id?: string;
+  userId?: string;
   label: string;
   category: ExpenseCategory;
   amount: number;

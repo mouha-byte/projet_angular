@@ -22,7 +22,7 @@ describe('ExpenseItemComponent', () => {
     }).compileComponents();
   });
 
-  it('affiche la dépense et émet togglePaid et deleteRequest', () => {
+  it('affiche la dépense et émet togglePaid, editRequest et deleteRequest', () => {
     const fixture = TestBed.createComponent(ExpenseItemComponent);
     const component = fixture.componentInstance;
     component.expense = mockExpense;
@@ -34,13 +34,16 @@ describe('ExpenseItemComponent', () => {
     expect(text).toContain('Montant élevé');
 
     const toggleSpy = vi.spyOn(component.togglePaid, 'emit');
+    const editSpy = vi.spyOn(component.editRequest, 'emit');
     const deleteSpy = vi.spyOn(component.deleteRequest, 'emit');
 
     const buttons = fixture.nativeElement.querySelectorAll('button');
     buttons[0].click();
     buttons[1].click();
+    buttons[2].click();
 
     expect(toggleSpy).toHaveBeenCalledWith(mockExpense);
-    expect(deleteSpy).toHaveBeenCalledWith('5');
+    expect(editSpy).toHaveBeenCalledWith(mockExpense);
+    expect(deleteSpy).toHaveBeenCalledWith(mockExpense);
   });
 });

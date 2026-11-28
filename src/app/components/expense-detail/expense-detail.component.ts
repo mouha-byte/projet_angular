@@ -1,5 +1,6 @@
 import { AsyncPipe, DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { combineLatest } from 'rxjs';
 import { HighAmountDirective } from '../../directives/high-amount.directive';
@@ -8,6 +9,7 @@ import { ConvertAmountPipe } from '../../pipes/convert-amount.pipe';
 import { PaymentLabelPipe } from '../../pipes/payment-label.pipe';
 import { BudgetService } from '../../services/budget.service';
 import { ExpenseService } from '../../services/expense.service';
+import { ModalService } from '../../services/modal.service';
 
 @Component({
   selector: 'app-expense-detail',
@@ -82,15 +84,16 @@ import { ExpenseService } from '../../services/expense.service';
             >
               {{ item.paid ? 'Marquer impayée' : 'Marquer payée' }}
             </button>
-            <a
-              [routerLink]="['/expenses/edit', item.id]"
+            <button
+              type="button"
+              (click)="modalService.openEdit(item)"
               class="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-700"
             >
               Modifier
-            </a>
+            </button>
             <button
               type="button"
-              (click)="remove()"
+              (click)="requestDelete(item)"
               class="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-700"
             >
               Supprimer
@@ -108,10 +111,22 @@ export class ExpenseDetailComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly expenseService = inject(ExpenseService);
   private readonly budgetService = inject(BudgetService);
+  readonly modalService = inject(ModalService);
 
-  readonly expense = signal<Expense | null>(null);
+  private readonly routeId = signal<string | null>(null);
+  private readonly fetchedExpense = signal<Expense | null>(null);
+  private readonly sharedExpenses = toSignal(this.expenseService.expenses$, {
+    initialValue: [] as Expense[],
+  });
+
   readonly error = signal('');
   readonly currencyCtx$ = combineLatest([this.budgetService.currency$, this.budgetService.rates$]);
+
+  expense(): Expense | null {
+    const id = this.routeId();
+    const fromShared = id ? this.sharedExpenses().find((e) => e.id === id) : undefined;
+    return fromShared ?? this.fetchedExpense();
+  }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -119,9 +134,10 @@ export class ExpenseDetailComponent implements OnInit {
       this.error.set('Identifiant invalide.');
       return;
     }
+    this.routeId.set(id);
 
     this.expenseService.getExpenseById(id).subscribe({
-      next: (found) => this.expense.set(found),
+      next: (found) => this.fetchedExpense.set(found),
       error: () => this.error.set('Dépense introuvable.'),
     });
   }
@@ -131,13 +147,11 @@ export class ExpenseDetailComponent implements OnInit {
     if (!current?.id) return;
     this.expenseService
       .updateExpense(current.id, { paid: !current.paid })
-      .subscribe((updated) => this.expense.set(updated));
+      .subscribe((updated) => this.fetchedExpense.set(updated));
   }
 
-  remove(): void {
-    const current = this.expense();
-    if (!current?.id) return;
-    this.expenseService.deleteExpense(current.id).subscribe(() => {
+  requestDelete(item: Expense): void {
+    this.modalService.openDeleteConfirm(item, () => {
       this.router.navigate(['/expenses']);
     });
   }

@@ -2,6 +2,7 @@ export type CurrencyCode = 'MAD' | 'EUR' | 'USD';
 
 export interface BudgetConfig {
   id: string;
+  userId?: string;
   monthlyLimit: number;
 }
 

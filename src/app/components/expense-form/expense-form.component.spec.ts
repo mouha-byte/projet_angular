@@ -1,22 +1,19 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
 import { vi } from 'vitest';
 import { ExpenseFormComponent } from './expense-form.component';
 
 describe('ExpenseFormComponent', () => {
   let httpMock: HttpTestingController;
-  let router: Router;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ExpenseFormComponent],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     httpMock = TestBed.inject(HttpTestingController);
-    router = TestBed.inject(Router);
   });
 
   afterEach(() => {
@@ -34,10 +31,10 @@ describe('ExpenseFormComponent', () => {
     expect(component.expenseForm.get('amount')?.hasError('min')).toBe(true);
   });
 
-  it('envoie un POST valide et redirige vers /expenses', () => {
+  it('envoie un POST valide et ferme le popup modal via closed', () => {
     const fixture = TestBed.createComponent(ExpenseFormComponent);
     const component = fixture.componentInstance;
-    const navSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const closeSpy = vi.spyOn(component.closed, 'emit');
     fixture.detectChanges();
 
     component.expenseForm.setValue({
@@ -56,6 +53,6 @@ describe('ExpenseFormComponent', () => {
     expect(req.request.method).toBe('POST');
     req.flush({ ...component.expenseForm.getRawValue(), id: '12' });
 
-    expect(navSpy).toHaveBeenCalledWith(['/expenses']);
+    expect(closeSpy).toHaveBeenCalled();
   });
 });

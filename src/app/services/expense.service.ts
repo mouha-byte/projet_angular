@@ -1,17 +1,19 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject, Observable, catchError, finalize, tap, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, finalize, map, tap, throwError } from 'rxjs';
 import { Expense } from '../models/expense.model';
+import { AuthService } from './auth.service';
 
 /**
  * Service partagé gérant les dépenses via JSON Server (HttpClient)
- * et synchronisant l'état entre les composants via BehaviorSubject.
+ * filtrées par utilisateur connecté et diffusées via BehaviorSubject.
  */
 @Injectable({
   providedIn: 'root',
 })
 export class ExpenseService {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
   private readonly apiUrl = 'http://localhost:3000/expenses';
 
   private readonly expensesSubject = new BehaviorSubject<Expense[]>([]);
@@ -25,7 +27,10 @@ export class ExpenseService {
   loadExpenses(): Observable<Expense[]> {
     this.loadingSubject.next(true);
     this.errorSubject.next('');
+    const userId = this.auth.currentUser?.id;
+
     return this.http.get<Expense[]>(this.apiUrl).pipe(
+      map((items) => (userId ? items.filter((e) => String(e.userId) === String(userId)) : items)),
       tap((items) => this.expensesSubject.next(items)),
       catchError((err) => {
         this.errorSubject.next(
@@ -37,12 +42,18 @@ export class ExpenseService {
     );
   }
 
+  clearExpenses(): void {
+    this.expensesSubject.next([]);
+  }
+
   getExpenseById(id: string): Observable<Expense> {
     return this.http.get<Expense>(`${this.apiUrl}/${id}`);
   }
 
   addExpense(payload: Omit<Expense, 'id'>): Observable<Expense> {
-    return this.http.post<Expense>(this.apiUrl, payload).pipe(
+    const userId = this.auth.currentUser?.id;
+    const body = userId ? { ...payload, userId } : payload;
+    return this.http.post<Expense>(this.apiUrl, body).pipe(
       tap((created) => {
         this.expensesSubject.next([...this.expensesSubject.value, created]);
       }),
