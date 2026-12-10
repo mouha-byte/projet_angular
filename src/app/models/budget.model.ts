@@ -1,4 +1,4 @@
-export type CurrencyCode = 'MAD' | 'EUR' | 'USD';
+export type CurrencyCode = 'DT' | 'EUR' | 'USD';
 
 export interface BudgetConfig {
   id: string;

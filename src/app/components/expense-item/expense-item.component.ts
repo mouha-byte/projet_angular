@@ -94,8 +94,8 @@ export class ExpenseItemComponent {
   @HostBinding('class') readonly hostClass = 'block h-full';
 
   @Input({ required: true }) expense!: Expense;
-  @Input() currency: CurrencyCode = 'MAD';
-  @Input() rates: Record<CurrencyCode, number> = { MAD: 1, EUR: 0.092, USD: 0.1 };
+  @Input() currency: CurrencyCode = 'DT';
+  @Input() rates: Record<CurrencyCode, number> = { DT: 1, EUR: 0.092, USD: 0.1 };
   @Output() togglePaid = new EventEmitter<Expense>();
   @Output() editRequest = new EventEmitter<Expense>();
   @Output() deleteRequest = new EventEmitter<Expense>();

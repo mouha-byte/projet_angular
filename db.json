@@ -1,38 +1,333 @@
 {
   "users": [
-    { "id": "1", "name": "Sara", "email": "sara@budgetzen.ma", "password": "1234" },
-    { "id": "2", "name": "Youssef", "email": "youssef@budgetzen.ma", "password": "1234" }
+    {
+      "id": "1",
+      "name": "Sara",
+      "email": "sara@budgetzen.ma",
+      "password": "1234"
+    },
+    {
+      "id": "2",
+      "name": "Youssef",
+      "email": "youssef@budgetzen.ma",
+      "password": "1234"
+    }
   ],
   "budgets": [
-    { "id": "1", "userId": "1", "monthlyLimit": 12000 },
-    { "id": "2", "userId": "2", "monthlyLimit": 7000 }
+    {
+      "id": "1",
+      "userId": "1",
+      "monthlyLimit": 12000
+    },
+    {
+      "id": "2",
+      "userId": "2",
+      "monthlyLimit": 7000
+    },
+    {
+      "userId": "JZXILX7SQlw",
+      "monthlyLimit": 12000,
+      "id": "FO27GZbRF28"
+    }
   ],
   "expenses": [
-    { "id": "1", "userId": "1", "label": "Loyer appartement", "category": "Logement", "amount": 3200, "paymentMethod": "virement", "date": "2026-11-28", "paid": true, "note": "Virement mensuel automatique." },
-    { "id": "2", "userId": "1", "label": "Courses supermarché", "category": "Alimentation", "amount": 430.5, "paymentMethod": "carte", "date": "2026-11-27", "paid": false, "note": "Achats alimentaires de la semaine." },
-    { "id": "3", "userId": "1", "label": "Abonnement train mensuel", "category": "Transport", "amount": 580, "paymentMethod": "carte", "date": "2026-11-26", "paid": false, "note": "À régler avant la fin du mois." },
-    { "id": "4", "userId": "1", "label": "Facture fibre optique", "category": "Logement", "amount": 249, "paymentMethod": "virement", "date": "2026-11-25", "paid": true, "note": "Internet haut débit." },
-    { "id": "5", "userId": "1", "label": "Consultation médicale", "category": "Santé", "amount": 300, "paymentMethod": "especes", "date": "2026-11-24", "paid": true, "note": "Remboursement mutuelle en attente." },
-    { "id": "6", "userId": "1", "label": "Sortie cinéma & dîner", "category": "Loisirs", "amount": 195, "paymentMethod": "especes", "date": "2026-11-23", "paid": true, "note": "Week-end entre amis." },
-    { "id": "7", "userId": "1", "label": "Plein carburant", "category": "Transport", "amount": 410, "paymentMethod": "carte", "date": "2026-11-22", "paid": true, "note": "Station autoroute." },
-    { "id": "8", "userId": "1", "label": "Facture électricité & eau", "category": "Logement", "amount": 520, "paymentMethod": "virement", "date": "2026-11-20", "paid": false, "note": "Échéance fin de mois." },
-    { "id": "9", "userId": "1", "label": "Boulangerie & café", "category": "Alimentation", "amount": 65, "paymentMethod": "especes", "date": "2026-11-19", "paid": true, "note": "Petit déjeuner semaine." },
-    { "id": "10", "userId": "1", "label": "Pharmacie ordonnance", "category": "Santé", "amount": 185, "paymentMethod": "carte", "date": "2026-11-18", "paid": true, "note": "Traitement saisonnier." },
-    { "id": "11", "userId": "1", "label": "Abonnement salle de sport", "category": "Loisirs", "amount": 350, "paymentMethod": "carte", "date": "2026-11-16", "paid": true, "note": "Cotisation mensuelle." },
-    { "id": "12", "userId": "1", "label": "Marché fruits & légumes", "category": "Alimentation", "amount": 210, "paymentMethod": "especes", "date": "2026-11-15", "paid": true, "note": "Produits frais." },
-    { "id": "13", "userId": "1", "label": "Révision voiture", "category": "Transport", "amount": 950, "paymentMethod": "carte", "date": "2026-11-14", "paid": false, "note": "Vidange et filtres." },
-    { "id": "14", "userId": "1", "label": "Achat livres techniques", "category": "Loisirs", "amount": 280, "paymentMethod": "carte", "date": "2026-11-12", "paid": true, "note": "Architecture Angular & TypeScript." },
-    { "id": "15", "userId": "1", "label": "Assurance habitation", "category": "Logement", "amount": 620, "paymentMethod": "virement", "date": "2026-11-10", "paid": true, "note": "Prime annuelle fractionnée." },
-    { "id": "16", "userId": "1", "label": "Bilan dentaire", "category": "Santé", "amount": 450, "paymentMethod": "carte", "date": "2026-11-08", "paid": true, "note": "Contrôle annuel." },
-    { "id": "17", "userId": "1", "label": "Trajet taxi aéroport", "category": "Transport", "amount": 160, "paymentMethod": "especes", "date": "2026-11-06", "paid": true, "note": "Déplacement professionnel." },
-    { "id": "18", "userId": "1", "label": "Restaurant déjeuner équipe", "category": "Alimentation", "amount": 145, "paymentMethod": "carte", "date": "2026-11-05", "paid": true, "note": "Menu du midi." },
-    { "id": "19", "userId": "1", "label": "Abonnement streaming", "category": "Loisirs", "amount": 99, "paymentMethod": "carte", "date": "2026-11-03", "paid": true, "note": "Formule famille." },
-    { "id": "20", "userId": "1", "label": "Frais syndic immeuble", "category": "Logement", "amount": 300, "paymentMethod": "virement", "date": "2026-11-02", "paid": false, "note": "Charges mensuelles." },
-    { "id": "21", "userId": "1", "label": "Lunettes optiques", "category": "Santé", "amount": 1150, "paymentMethod": "carte", "date": "2026-10-28", "paid": true, "note": "Monture et verres antireflets." },
-    { "id": "22", "userId": "1", "label": "Épicerie bio", "category": "Alimentation", "amount": 315, "paymentMethod": "especes", "date": "2026-10-24", "paid": true, "note": "Huile, miel et céréales." },
-    { "id": "23", "userId": "2", "label": "Studio étudiant", "category": "Logement", "amount": 2100, "paymentMethod": "virement", "date": "2026-11-25", "paid": true, "note": "Loyer mensuel." },
-    { "id": "24", "userId": "2", "label": "Forfait mobile & data", "category": "Loisirs", "amount": 99, "paymentMethod": "carte", "date": "2026-11-21", "paid": true, "note": "Forfait 50 Go." },
-    { "id": "25", "userId": "2", "label": "Panier courses hebdo", "category": "Alimentation", "amount": 320, "paymentMethod": "especes", "date": "2026-11-18", "paid": false, "note": "Marché local." },
-    { "id": "26", "userId": "2", "label": "Carte tramway mensuelle", "category": "Transport", "amount": 250, "paymentMethod": "carte", "date": "2026-11-10", "paid": true, "note": "Trajets campus." }
-  ]
+    {
+      "id": "1",
+      "userId": "1",
+      "label": "Loyer appartement",
+      "category": "Logement",
+      "amount": 3200,
+      "paymentMethod": "virement",
+      "date": "2026-11-28",
+      "paid": true,
+      "note": "Virement mensuel automatique."
+    },
+    {
+      "id": "2",
+      "userId": "1",
+      "label": "Courses supermarché",
+      "category": "Alimentation",
+      "amount": 430.5,
+      "paymentMethod": "carte",
+      "date": "2026-11-27",
+      "paid": false,
+      "note": "Achats alimentaires de la semaine."
+    },
+    {
+      "id": "3",
+      "userId": "1",
+      "label": "Abonnement train mensuel",
+      "category": "Transport",
+      "amount": 580,
+      "paymentMethod": "carte",
+      "date": "2026-11-26",
+      "paid": false,
+      "note": "À régler avant la fin du mois."
+    },
+    {
+      "id": "4",
+      "userId": "1",
+      "label": "Facture fibre optique",
+      "category": "Logement",
+      "amount": 249,
+      "paymentMethod": "virement",
+      "date": "2026-11-25",
+      "paid": true,
+      "note": "Internet haut débit."
+    },
+    {
+      "id": "5",
+      "userId": "1",
+      "label": "Consultation médicale",
+      "category": "Santé",
+      "amount": 300,
+      "paymentMethod": "especes",
+      "date": "2026-11-24",
+      "paid": true,
+      "note": "Remboursement mutuelle en attente."
+    },
+    {
+      "id": "6",
+      "userId": "1",
+      "label": "Sortie cinéma & dîner",
+      "category": "Loisirs",
+      "amount": 195,
+      "paymentMethod": "especes",
+      "date": "2026-11-23",
+      "paid": true,
+      "note": "Week-end entre amis."
+    },
+    {
+      "id": "7",
+      "userId": "1",
+      "label": "Plein carburant",
+      "category": "Transport",
+      "amount": 410,
+      "paymentMethod": "carte",
+      "date": "2026-11-22",
+      "paid": true,
+      "note": "Station autoroute."
+    },
+    {
+      "id": "8",
+      "userId": "1",
+      "label": "Facture électricité & eau",
+      "category": "Logement",
+      "amount": 520,
+      "paymentMethod": "virement",
+      "date": "2026-11-20",
+      "paid": false,
+      "note": "Échéance fin de mois."
+    },
+    {
+      "id": "9",
+      "userId": "1",
+      "label": "Boulangerie & café",
+      "category": "Alimentation",
+      "amount": 65,
+      "paymentMethod": "especes",
+      "date": "2026-11-19",
+      "paid": true,
+      "note": "Petit déjeuner semaine."
+    },
+    {
+      "id": "10",
+      "userId": "1",
+      "label": "Pharmacie ordonnance",
+      "category": "Santé",
+      "amount": 185,
+      "paymentMethod": "carte",
+      "date": "2026-11-18",
+      "paid": true,
+      "note": "Traitement saisonnier."
+    },
+    {
+      "id": "11",
+      "userId": "1",
+      "label": "Abonnement salle de sport",
+      "category": "Loisirs",
+      "amount": 350,
+      "paymentMethod": "carte",
+      "date": "2026-11-16",
+      "paid": true,
+      "note": "Cotisation mensuelle."
+    },
+    {
+      "id": "12",
+      "userId": "1",
+      "label": "Marché fruits & légumes",
+      "category": "Alimentation",
+      "amount": 210,
+      "paymentMethod": "especes",
+      "date": "2026-11-15",
+      "paid": true,
+      "note": "Produits frais."
+    },
+    {
+      "id": "13",
+      "userId": "1",
+      "label": "Révision voiture",
+      "category": "Transport",
+      "amount": 950,
+      "paymentMethod": "carte",
+      "date": "2026-11-14",
+      "paid": false,
+      "note": "Vidange et filtres."
+    },
+    {
+      "id": "14",
+      "userId": "1",
+      "label": "Achat livres techniques",
+      "category": "Loisirs",
+      "amount": 280,
+      "paymentMethod": "carte",
+      "date": "2026-11-12",
+      "paid": true,
+      "note": "Architecture Angular & TypeScript."
+    },
+    {
+      "id": "15",
+      "userId": "1",
+      "label": "Assurance habitation",
+      "category": "Logement",
+      "amount": 620,
+      "paymentMethod": "virement",
+      "date": "2026-11-10",
+      "paid": true,
+      "note": "Prime annuelle fractionnée."
+    },
+    {
+      "id": "16",
+      "userId": "1",
+      "label": "Bilan dentaire",
+      "category": "Santé",
+      "amount": 450,
+      "paymentMethod": "carte",
+      "date": "2026-11-08",
+      "paid": true,
+      "note": "Contrôle annuel."
+    },
+    {
+      "id": "17",
+      "userId": "1",
+      "label": "Trajet taxi aéroport",
+      "category": "Transport",
+      "amount": 160,
+      "paymentMethod": "especes",
+      "date": "2026-11-06",
+      "paid": true,
+      "note": "Déplacement professionnel."
+    },
+    {
+      "id": "18",
+      "userId": "1",
+      "label": "Restaurant déjeuner équipe",
+      "category": "Alimentation",
+      "amount": 145,
+      "paymentMethod": "carte",
+      "date": "2026-11-05",
+      "paid": true,
+      "note": "Menu du midi."
+    },
+    {
+      "id": "19",
+      "userId": "1",
+      "label": "Abonnement streaming",
+      "category": "Loisirs",
+      "amount": 99,
+      "paymentMethod": "carte",
+      "date": "2026-11-03",
+      "paid": true,
+      "note": "Formule famille."
+    },
+    {
+      "id": "20",
+      "userId": "1",
+      "label": "Frais syndic immeuble",
+      "category": "Logement",
+      "amount": 300,
+      "paymentMethod": "virement",
+      "date": "2026-11-02",
+      "paid": false,
+      "note": "Charges mensuelles."
+    },
+    {
+      "id": "21",
+      "userId": "1",
+      "label": "Lunettes optiques",
+      "category": "Santé",
+      "amount": 1150,
+      "paymentMethod": "carte",
+      "date": "2026-10-28",
+      "paid": true,
+      "note": "Monture et verres antireflets."
+    },
+    {
+      "id": "22",
+      "userId": "1",
+      "label": "Épicerie bio",
+      "category": "Alimentation",
+      "amount": 315,
+      "paymentMethod": "especes",
+      "date": "2026-10-24",
+      "paid": true,
+      "note": "Huile, miel et céréales."
+    },
+    {
+      "id": "23",
+      "userId": "2",
+      "label": "Studio étudiant",
+      "category": "Logement",
+      "amount": 2100,
+      "paymentMethod": "virement",
+      "date": "2026-11-25",
+      "paid": true,
+      "note": "Loyer mensuel."
+    },
+    {
+      "id": "24",
+      "userId": "2",
+      "label": "Forfait mobile & data",
+      "category": "Loisirs",
+      "amount": 99,
+      "paymentMethod": "carte",
+      "date": "2026-11-21",
+      "paid": true,
+      "note": "Forfait 50 Go."
+    },
+    {
+      "id": "25",
+      "userId": "2",
+      "label": "Panier courses hebdo",
+      "category": "Alimentation",
+      "amount": 320,
+      "paymentMethod": "especes",
+      "date": "2026-11-18",
+      "paid": false,
+      "note": "Marché local."
+    },
+    {
+      "id": "26",
+      "userId": "2",
+      "label": "Carte tramway mensuelle",
+      "category": "Transport",
+      "amount": 250,
+      "paymentMethod": "carte",
+      "date": "2026-11-10",
+      "paid": true,
+      "note": "Trajets campus."
+    },
+    {
+      "label": "fa1",
+      "amount": 200,
+      "category": "Logement",
+      "paymentMethod": "especes",
+      "date": "2026-12-09",
+      "paid": false,
+      "note": "hjik",
+      "userId": "1",
+      "id": "oeLuI4hNHsM"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

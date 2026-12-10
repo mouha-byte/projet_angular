@@ -119,8 +119,8 @@ const PRESET_LABELS: Record<DatePreset, string> = {
           class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-teal-500 focus:outline-none"
         >
           <option value="all">Montant : Tous</option>
-          <option value="under500">&lt; 500 DH</option>
-          <option value="500plus">&ge; 500 DH</option>
+          <option value="under500">&lt; 500 DT</option>
+          <option value="500plus">&ge; 500 DT</option>
         </select>
 
         <button
@@ -253,10 +253,10 @@ export class ExpenseListComponent {
   readonly errorMessage = toSignal(this.expenseService.error$, { initialValue: '' });
   readonly monthlyLimit = toSignal(this.budgetService.monthlyLimit$, { initialValue: 12000 });
   readonly currency = toSignal(this.budgetService.currency$, {
-    initialValue: 'MAD' as CurrencyCode,
+    initialValue: 'DT' as CurrencyCode,
   });
   readonly rates = toSignal(this.budgetService.rates$, {
-    initialValue: { MAD: 1, EUR: 0.092, USD: 0.1 } as Record<CurrencyCode, number>,
+    initialValue: { DT: 1, EUR: 0.092, USD: 0.1 } as Record<CurrencyCode, number>,
   });
 
   readonly selectedCategory = signal<'Toutes' | ExpenseCategory>('Toutes');

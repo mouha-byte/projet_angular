@@ -97,8 +97,8 @@ import { ConvertAmountPipe } from '../../pipes/convert-amount.pipe';
 export class ExpenseSummaryComponent {
   @Input() expenses: Expense[] = [];
   @Input() monthlyLimit = 5500;
-  @Input() currency: CurrencyCode = 'MAD';
-  @Input() rates: Record<CurrencyCode, number> = { MAD: 1, EUR: 0.092, USD: 0.1 };
+  @Input() currency: CurrencyCode = 'DT';
+  @Input() rates: Record<CurrencyCode, number> = { DT: 1, EUR: 0.092, USD: 0.1 };
   @Output() limitChange = new EventEmitter<number>();
 
   editing = false;

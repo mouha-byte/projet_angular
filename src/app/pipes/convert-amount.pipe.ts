@@ -2,12 +2,12 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { CurrencyCode } from '../models/budget.model';
 
 const SYMBOLS: Record<CurrencyCode, string> = {
-  MAD: 'DH',
+  DT: 'DT',
   EUR: '€',
   USD: '$',
 };
 
-/** Pipe personnalisé convertissant un montant en DH vers la devise sélectionnée. */
+/** Pipe personnalisé convertissant un montant en DT vers la devise sélectionnée. */
 @Pipe({
   name: 'convertAmount',
   standalone: true,

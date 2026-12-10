@@ -23,7 +23,7 @@ import { ExpenseService } from '../../services/expense.service';
 
       <div class="grid gap-6 md:grid-cols-2">
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-          <h2 class="text-sm font-bold uppercase tracking-wide text-slate-700">Plafond mensuel (DH)</h2>
+          <h2 class="text-sm font-bold uppercase tracking-wide text-slate-700">Plafond mensuel (DT)</h2>
           <div class="flex items-center gap-2">
             <input
               type="number"
@@ -54,11 +54,11 @@ import { ExpenseService } from '../../services/expense.service';
           </h2>
           <div class="space-y-2 text-sm text-slate-700">
             <div class="flex justify-between rounded-lg bg-slate-50 px-3 py-2">
-              <span>1 MAD (DH) → EUR</span>
+              <span>1 MAD (DT) → EUR</span>
               <strong>{{ rates().EUR | number: '1.4-4' }} €</strong>
             </div>
             <div class="flex justify-between rounded-lg bg-slate-50 px-3 py-2">
-              <span>1 MAD (DH) → USD</span>
+              <span>1 MAD (DT) → USD</span>
               <strong>{{ rates().USD | number: '1.4-4' }} $</strong>
             </div>
           </div>
@@ -105,10 +105,10 @@ export class BudgetSettingsComponent {
 
   readonly monthlyLimit = toSignal(this.budgetService.monthlyLimit$, { initialValue: 12000 });
   readonly currency = toSignal(this.budgetService.currency$, {
-    initialValue: 'MAD' as CurrencyCode,
+    initialValue: 'DT' as CurrencyCode,
   });
   readonly rates = toSignal(this.budgetService.rates$, {
-    initialValue: { MAD: 1, EUR: 0.092, USD: 0.1 } as Record<CurrencyCode, number>,
+    initialValue: { DT: 1, EUR: 0.092, USD: 0.1 } as Record<CurrencyCode, number>,
   });
   private readonly expenses = toSignal(this.expenseService.expenses$, {
     initialValue: [] as Expense[],

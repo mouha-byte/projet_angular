@@ -85,10 +85,10 @@ export class StatsPageComponent {
     initialValue: [] as Expense[],
   });
   readonly currency = toSignal(this.budgetService.currency$, {
-    initialValue: 'MAD' as CurrencyCode,
+    initialValue: 'DT' as CurrencyCode,
   });
   readonly rates = toSignal(this.budgetService.rates$, {
-    initialValue: { MAD: 1, EUR: 0.092, USD: 0.1 } as Record<CurrencyCode, number>,
+    initialValue: { DT: 1, EUR: 0.092, USD: 0.1 } as Record<CurrencyCode, number>,
   });
 
   private readonly totalAll = computed(() =>

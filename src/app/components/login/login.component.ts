@@ -91,7 +91,7 @@ import { AuthService } from '../../services/auth.service';
         @if (isRegister()) {
           <div>
             <label for="monthlyLimit" class="block text-sm font-medium text-slate-700">
-              Budget mensuel initial (DH) *
+              Budget mensuel initial (DT) *
             </label>
             <input
               id="monthlyLimit"
@@ -127,14 +127,14 @@ import { AuthService } from '../../services/auth.service';
               (click)="fillDemo('sara@budgetzen.ma')"
               class="rounded-lg border border-teal-200 bg-teal-50/70 px-3 py-2 font-medium text-teal-800 hover:bg-teal-100"
             >
-              Sara (12 000 DH)
+              Sara (12 000 DT)
             </button>
             <button
               type="button"
               (click)="fillDemo('youssef@budgetzen.ma')"
               class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
             >
-              Youssef (7 000 DH)
+              Youssef (7 000 DT)
             </button>
           </div>
         </div>

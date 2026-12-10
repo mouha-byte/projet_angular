@@ -5,7 +5,7 @@ import { BudgetConfig, CurrencyCode, ExchangeRatesResponse } from '../models/bud
 import { AuthService } from './auth.service';
 
 const FALLBACK_RATES: Record<CurrencyCode, number> = {
-  MAD: 1,
+  DT: 1,
   EUR: 0.092,
   USD: 0.1,
 };
@@ -21,11 +21,11 @@ export class BudgetService {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthService);
   private readonly budgetsUrl = 'http://localhost:3000/budgets';
-  private readonly ratesUrl = 'https://open.er-api.com/v6/latest/MAD';
+  private readonly ratesUrl = 'https://open.er-api.com/v6/latest/DT';
 
   private currentBudgetId = '1';
   private readonly limitSubject = new BehaviorSubject<number>(12000);
-  private readonly currencySubject = new BehaviorSubject<CurrencyCode>('MAD');
+  private readonly currencySubject = new BehaviorSubject<CurrencyCode>('DT');
   private readonly ratesSubject = new BehaviorSubject<Record<CurrencyCode, number>>(FALLBACK_RATES);
 
   readonly monthlyLimit$ = this.limitSubject.asObservable();
@@ -64,7 +64,7 @@ export class BudgetService {
   loadExchangeRates(): Observable<Record<CurrencyCode, number>> {
     return this.http.get<ExchangeRatesResponse>(this.ratesUrl).pipe(
       map((res) => ({
-        MAD: 1,
+        DT: 1,
         EUR: res.rates['EUR'] ?? FALLBACK_RATES.EUR,
         USD: res.rates['USD'] ?? FALLBACK_RATES.USD,
       })),

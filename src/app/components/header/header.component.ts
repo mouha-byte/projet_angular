@@ -65,7 +65,7 @@ import { ModalService } from '../../services/modal.service';
               (change)="onCurrencyChange($any($event.target).value)"
               class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-teal-500 focus:outline-none"
             >
-              <option value="MAD">MAD (DH)</option>
+              <option value="DT">DT (DT)</option>
               <option value="EUR">EUR (€)</option>
               <option value="USD">USD ($)</option>
             </select>

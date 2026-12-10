@@ -76,7 +76,7 @@ export function notBlankValidator(control: AbstractControl): ValidationErrors | 
 
           <div class="grid gap-4 sm:grid-cols-2">
             <div>
-              <label for="amount" class="block text-sm font-medium text-slate-700">Montant (DH) *</label>
+              <label for="amount" class="block text-sm font-medium text-slate-700">Montant (DT) *</label>
               <input
                 id="amount"
                 type="number"
